@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سكن التميز</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2D6A4F;
+    --primary-light: #40916C;
+    --primary-dark: #1B4332;
+    --accent: #F4A261;
+    --accent-light: #FFDDD2;
+    --bg: #F8F9F4;
+    --card: #FFFFFF;
+    --text: #1A1A2E;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --danger: #EF4444;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --info: #3B82F6;
+    --shadow: 0 4px 20px rgba(45,106,79,0.1);
+    --shadow-lg: 0 10px 40px rgba(45,106,79,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ===== LOGIN SCREEN ===== */
+  #loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #loginScreen::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -100px; left: -100px;
+  }
+
+  #loginScreen::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(244,162,97,0.15);
+    border-radius: 50%;
+    bottom: -80px; right: -80px;
+  }
+
+  .login-card {
+    background: white;
+    border-radius: 24px;
+    padding: 48px 40px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+    animation: slideUp 0.6s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .login-logo .icon {
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(45,106,79,0.3);
+  }
+
+  .login-logo h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .login-logo p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .role-tabs {
+    display: flex;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 28px;
+    gap: 4px;
+  }
+
+  .role-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.3s;
+  }
+
+  .role-tab.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--primary-light);
+    background: white;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(45,106,79,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(45,106,79,0.4);
+  }
+
+  /* ===== MAIN APP ===== */
+  #app { display: none; }
+
+  .header {
+    background: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-logo .icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .header-logo h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #E76F51);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .logout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 18px;
+    padding: 6px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .logout-btn:hover { background: var(--bg); }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 20px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px 16px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 22px;
+    transition: transform 0.2s;
+  }
+
+  .nav-item .nav-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .nav-item.active .nav-label { color: var(--primary); }
+  .nav-item.active .nav-icon { transform: scale(1.2); }
+
+  /* ===== CONTENT ===== */
+  .content {
+    padding: 20px 16px 100px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(45,106,79,0.08);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  /* ===== STATS ===== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border-right: 4px solid var(--primary-light);
+    transition: transform 0.2s;
+  }
+
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-card:nth-child(2) { border-right-color: var(--accent); }
+  .stat-card:nth-child(3) { border-right-color: var(--danger); }
+  .stat-card:nth-child(4) { border-right-color: var(--success); }
+
+  .stat-icon { font-size: 28px; margin-bottom: 8px; }
+  .stat-num { font-size: 28px; font-weight: 900; color: var(--primary-dark); }
+  .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+  /* ===== BADGES ===== */
+  .badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+  }
+
+  .badge-success { background: #D1FAE5; color: #065F46; }
+  .badge-warning { background: #FEF3C7; color: #92400E; }
+  .badge-danger { background: #FEE2E2; color: #991B1B; }
+  .badge-info { background: #DBEAFE; color: #1E40AF; }
+  .badge-primary { background: #D1FAE5; color: var(--primary-dark); }
+
+  /* ===== LIST ITEMS ===== */
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .list-item:last-child { border-bottom: none; }
+
+  .list-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .list-info { flex: 1; }
+  .list-name { font-weight: 700; font-size: 15px; color: var(--text); }
+  .list-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .list-end { text-align: left; flex-shrink: 0; }
+
+  /* ===== ROOM CARD ===== */
+  .room-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .room-card:hover { border-color: var(--primary-light); transform: translateY(-2px); }
+  .room-card.occupied { border-color: #D1FAE5; }
+  .room-card.partial { border-color: #FEF3C7; }
+  .room-card.empty { border-color: var(--border); }
+
+  .room-num { font-size: 22px; font-weight: 900; color: var(--primary-dark); }
+  .room-beds { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
+
+  .bed {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .bed.taken { background: var(--primary-light); }
+  .bed.free { background: var(--border); }
+
+  /* ===== ROOMS GRID ===== */
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ===== PAYMENT ITEM ===== */
+  .payment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .payment-item:last-child { border-bottom: none; }
+  .payment-amount { font-size: 18px; font-weight: 800; }
+  .payment-amount.paid { color: var(--success); }
+  .payment-amount.unpaid { color: var(--danger); }
+
+  /* ===== MAINTENANCE ITEM ===== */
+  .maint-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .maint-item:last-child { border-bottom: none; }
+  .maint-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .maint-title { font-weight: 700; font-size: 15px; }
+  .maint-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+  .maint-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-outline { background: white; border: 2px solid var(--primary-light); color: var(--primary); }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-icon { background: var(--bg); color: var(--text); padding: 8px 12px; }
+
+  .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ===== FAB ===== */
+  .fab {
+    position: fixed;
+    bottom: 90px;
+    left: 20px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(45,106,79,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+    transition: all 0.3s;
+  }
+
+  .fab:hover { transform: scale(1.1); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 20px 40px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: slideUpModal 0.4s ease;
+  }
+
+  @keyframes slideUpModal {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 24px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .notif-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notif-item:last-child { border-bottom: none; }
+
+  .notif-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .notif-content { flex: 1; }
+  .notif-title { font-weight: 700; font-size: 14px; }
+  .notif-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .notif-time { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ===== WELCOME BANNER ===== */
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+    border-radius: 20px;
+    padding: 24px 20px;
+    color: white;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-banner::after {
+    content: '🏠';
+    position: absolute;
+    font-size: 80px;
+    left: 10px;
+    bottom: -15px;
+    opacity: 0.15;
+  }
+
+  .welcome-banner h3 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .welcome-banner p { font-size: 14px; opacity: 0.85; }
+
+  /* ===== STUDENT VIEW ===== */
+  .my-room-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .my-room-card .room-big { font-size: 48px; font-weight: 900; opacity: 0.3; position: absolute; left: 20px; top: 20px; }
+  .payment-card {
+    background: linear-gradient(135deg, #F59E0B, #EF4444);
+    border-radius: 16px;
+    padding: 18px;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+
+  .empty-state .icon { font-size: 50px; margin-bottom: 12px; }
+  .empty-state p { font-size: 15px; }
+
+  /* ===== SEARCH ===== */
+  .search-bar {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .search-bar input {
+    border: none;
+    outline: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    flex: 1;
+    background: transparent;
+  }
+
+  /* ===== ALERT ===== */
+  .alert {
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .alert-warning { background: #FEF3C7; color: #92400E; border-right: 4px solid #F59E0B; }
+  .alert-danger { background: #FEE2E2; color: #991B1B; border-right: 4px solid #EF4444; }
+  .alert-success { background: #D1FAE5; color: #065F46; border-right: 4px solid #10B981; }
+
+  /* ===== FILTER CHIPS ===== */
+  .filter-chips { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+
+  .chip {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+  }
+
+  .chip.active { border-color: var(--primary); background: var(--primary); color: white; }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  @media (max-width: 380px) {
+    .form-row { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon">🏠</div>
+      <h1>سكن التميز</h1>
+      <p>نظام إدارة سكن التميز الجامعي</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="switchRole('admin')">👩‍💼 المسؤولة</button>
+      <button class="role-tab" onclick="switchRole('student')">👩‍🎓 الطالبة</button>
+    </div>
+
+    <div class="form-group">
+      <label>اسم المستخدم</label>
+      <input type="text" id="username" placeholder="أدخلي اسم المستخدم" value="admin">
+    </div>
+
+    <div class="form-group">
+      <label>كلمة المرور</label>
+      <input type="password" id="password" placeholder="••••••••" value="1234">
+    </div>
+
+    <button class="btn-primary" onclick="login()">تسجيل الدخول</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="header">
+    <div class="header-logo">
+      <div class="icon">🏠</div>
+      <h2 id="headerTitle">سكن التميز</h2>
+    </div>
+    <div class="header-user">
+      <div class="user-avatar" id="userAvatar">م</div>
+      <button class="logout-btn" onclick="logout()">🚪</button>
+    </div>
+  </div>
+
+  <div class="content" id="mainContent"></div>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-handle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+let currentRole = 'admin';
+let currentPage = 'home';
+
+const data = {
+  rooms: [
+    { id: 101, floor: 1, capacity: 3, students: ['سارة أحمد', 'نورة محمد', 'ريم سالم'] },
+    { id: 102, floor: 1, capacity: 3, students: ['لينا خالد', 'منى عبدالله'] },
+    { id: 103, floor: 1, capacity: 2, students: [] },
+    { id: 104, floor: 1, capacity: 2, students: ['هند ناصر', 'دلال يوسف'] },
+    { id: 201, floor: 2, capacity: 3, students: ['أمل سعيد'] },
+    { id: 202, floor: 2, capacity: 3, students: ['رهف علي', 'شيماء حمد', 'غادة راشد'] },
+    { id: 203, floor: 2, capacity: 2, students: ['بشرى فهد'] },
+    { id: 204, floor: 2, capacity: 2, students: [] },
+  ],
+  students: [
+    { id: 1, name: 'سارة أحمد', room: 101, phone: '0501234567', university: 'جامعة الملك سعود', major: 'الهندسة', rent: 1500, paid: true, joinDate: '2024-09-01' },
+    { id: 2, name: 'نورة محمد', room: 101, phone: '0507654321', university: 'جامعة الملك سعود', major: 'الطب', rent: 1500, paid: true, joinDate: '2024-09-01' },
+    { id: 3, name: 'ريم سالم', room: 101, phone: '0509876543', university: 'جامعة الملك عبدالعزيز', major: 'الأحياء', rent: 1500, paid: false, joinDate: '2024-10-01' },
+    { id: 4, name: 'لينا خالد', room: 102, phone: '0501111111', university: 'جامعة الملك سعود', major: 'الحاسوب', rent: 1500, paid: true, joinDate: '2024-09-01' },
+    { id: 5, name: 'منى عبدالله', room: 102, phone: '0502222222', university: 'جامعة الأميرة نورة', major: 'التربية', rent: 1500, paid: false, joinDate: '2024-09-15' },
+    { id: 6, name: 'هند ناصر', room: 104, phone: '0503333333', university: 'جامعة الملك سعود', major: 'الرياضيات', rent: 1800, paid: true, joinDate: '2024-09-01' },
+    { id: 7, name: 'دلال يوسف', room: 104, phone: '0504444444', university: 'جامعة الملك عبدالعزيز', major: 'الأدب', rent: 1800, paid: true, joinDate: '2024-09-01' },
+    { id: 8, name: 'أمل سعيد', room: 201, phone: '0505555555', university: 'جامعة الأميرة نورة', major: 'الطب', rent: 1500, paid: false, joinDate: '2024-11-01' },
+    { id: 9, name: 'رهف علي', room: 202, phone: '0506666666', university: 'جامعة الملك سعود', major: 'القانون', rent: 1500, paid: true, joinDate: '2024-09-01' },
+    { id: 10, name: 'شيماء حمد', room: 202, phone: '0507777777', university: 'جامعة الملك سعود', major: 'الاقتصاد', rent: 1500, paid: true, joinDate: '2024-09-01' },
+    { id: 11, name: 'غادة راشد', room: 202, phone: '0508888888', university: 'جامعة الملك عبدالعزيز', major: 'الإعلام', rent: 1500, paid: false, joinDate: '2024-10-15' },
+    { id: 12, name: 'بشرى فهد', room: 203, phone: '0509999999', university: 'جامعة الأميرة نورة', major: 'النفس', rent: 1800, paid: true, joinDate: '2024-09-01' },
+  ],
+  maintenance: [
+    { id: 1, room: 101, title: 'تسريب مياه', desc: 'يوجد تسريب في الحنفية الرئيسية', status: 'pending', date: '2026-02-25', priority: 'high', reporter: 'سارة أحمد' },
+    { id: 2, room: 202, title: 'مشكلة في الكهرباء', desc: 'لا يعمل المفتاح في الغرفة', status: 'inprogress', date: '2026-02-24', priority: 'medium', reporter: 'رهف علي' },
+    { id: 3, room: 104, title: 'كسر في الباب', desc: 'باب الغرفة لا يُقفل بشكل صحيح', status: 'done', date: '2026-02-20', priority: 'high', reporter: 'هند ناصر' },
+    { id: 4, room: 203, title: 'تكييف لا يعمل', desc: 'التكييف متوقف منذ يومين', status: 'pending', date: '2026-02-26', priority: 'medium', reporter: 'بشرى فهد' },
+    { id: 5, room: 102, title: 'بلاط مكسور', desc: 'بلاطة في الحمام انكسرت', status: 'pending', date: '2026-02-27', priority: 'low', reporter: 'لينا خالد' },
+  ],
+  notifications: [
+    { icon: '💰', color: '#FEF3C7', title: 'تذكير الإيجار', desc: '3 طالبات لم يسددن إيجار فبراير', time: 'منذ ساعة' },
+    { icon: '🔧', color: '#DBEAFE', title: 'طلب صيانة جديد', desc: 'بشرى فهد - غرفة 203 - تكييف', time: 'منذ 3 ساعات' },
+    { icon: '👩‍🎓', color: '#D1FAE5', title: 'طالبة جديدة', desc: 'تم تسجيل بشرى فهد في الغرفة 203', time: 'أمس' },
+    { icon: '⚠️', color: '#FEE2E2', title: 'إيجار متأخر', desc: 'ريم سالم - غرفة 101 - شهر فبراير', time: 'منذ يومين' },
+  ]
+};
+
+// ===== HELPERS =====
+const occupied = r => r.students.length;
+const free = r => r.capacity - r.students.length;
+const totalStudents = () => data.students.length;
+const totalPaid = () => data.students.filter(s => s.paid).length;
+const totalUnpaid = () => data.students.filter(s => !s.paid).length;
+const totalRevenue = () => data.students.filter(s => s.paid).reduce((a, s) => a + s.rent, 0);
+const pendingMaint = () => data.maintenance.filter(m => m.status === 'pending').length;
+
+function getStatusBadge(status) {
+  const map = { pending: ['معلق', 'badge-warning'], inprogress: ['جاري', 'badge-info'], done: ['منتهي', 'badge-success'] };
+  const [label, cls] = map[status] || ['غير معروف', 'badge-info'];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+function getPriorityLabel(p) {
+  return { high: '🔴 عالي', medium: '🟡 متوسط', low: '🟢 منخفض' }[p] || p;
+}
+
+// ===== AUTH =====
+function switchRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 0 && role === 'admin') || (i === 1 && role === 'student'));
+  });
+  document.getElementById('username').value = role === 'admin' ? 'admin' : 'sara';
+}
+
+function login() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+
+  if (currentRole === 'admin') {
+    document.getElementById('userAvatar').textContent = 'م';
+    renderAdminNav();
+    navigate('home');
+  } else {
+    document.getElementById('userAvatar').textContent = 'س';
+    renderStudentNav();
+    navigateStudent('myroom');
+  }
+}
+
+function logout() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+// ===== ADMIN NAV =====
+function renderAdminNav() {
+  const nav = [
+    { id: 'home', icon: '🏠', label: 'الرئيسية' },
+    { id: 'rooms', icon: '🚪', label: 'الغرف' },
+    { id: 'students', icon: '👩‍🎓', label: 'الطالبات' },
+    { id: 'payments', icon: '💰', label: 'الإيجار' },
+    { id: 'maintenance', icon: '🔧', label: 'الصيانة' },
+  ];
+
+  document.getElementById('bottomNav').innerHTML = nav.map(n => `
+    <button class="nav-item ${currentPage === n.id ? 'active' : ''}" onclick="navigate('${n.id}')">
+      <span class="nav-icon">${n.icon}</span>
+      <span class="nav-label">${n.label}</span>
+    </button>
+  `).join('');
+}
+
+function navigate(page) {
+  currentPage = page;
+  renderAdminNav();
+  const c = document.getElementById('mainContent');
+
+  const pages = { home: renderHome, rooms: renderRooms, students: renderStudents, payments: renderPayments, maintenance: renderMaintenance };
+  if (pages[page]) c.innerHTML = pages[page]();
+  else c.innerHTML = '<div class="empty-state"><div class="icon">🔨</div><p>قيد التطوير</p></div>';
+}
+
+// ===== HOME PAGE =====
+function renderHome() {
+  return `
+    <div class="welcome-banner">
+      <h3>مرحباً بكِ 👋</h3>
+      <p>لوحة إدارة سكن التميز • ${new Date().toLocaleDateString('ar-SA')}</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👩‍🎓</div>
+        <div class="stat-num">${totalStudents()}</div>
+        <div class="stat-label">إجمالي الطالبات</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🚪</div>
+        <div class="stat-num">${data.rooms.filter(r => free(r) > 0).length}</div>
+        <div class="stat-label">غرف بها أسرّة فارغة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-num">${totalUnpaid()}</div>
+        <div class="stat-label">إيجارات متأخرة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num">${totalRevenue().toLocaleString()}</div>
+        <div class="stat-label">الإيرادات الشهرية</div>
+      </div>
+    </div>
+
+    ${totalUnpaid() > 0 ? `<div class="alert alert-warning">⚠️ ${totalUnpaid()} طالبات لم يسددن الإيجار بعد</div>` : ''}
+    ${pendingMaint() > 0 ? `<div class="alert alert-danger">🔧 ${pendingMaint()} طلبات صيانة معلقة</div>` : ''}
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🔔 آخر الإشعارات</span>
+      </div>
+      ${data.notifications.map(n => `
+        <div class="notif-item">
+          <div class="notif-icon" style="background: ${n.color}">${n.icon}</div>
+          <div class="notif-content">
+            <div class="notif-title">${n.title}</div>
+            <div class="notif-sub">${n.desc}</div>
+            <div class="notif-time">${n.time}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ===== ROOMS PAGE =====
+function renderRooms() {
+  return `
+    <div class="section-title">🚪 إدارة الغرف</div>
+
+    <div class="filter-chips">
+      <div class="chip active" onclick="filterRooms('all', this)">الكل (${data.rooms.length})</div>
+      <div class="chip" onclick="filterRooms('empty', this)">فارغة (${data.rooms.filter(r => r.students.length === 0).length})</div>
+      <div class="chip" onclick="filterRooms('partial', this)">جزئية (${data.rooms.filter(r => r.students.length > 0 && free(r) > 0).length})</div>
+      <div class="chip" onclick="filterRooms('full', this)">مكتملة (${data.rooms.filter(r => free(r) === 0).length})</div>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid">
+      ${data.rooms.map(r => renderRoomCard(r)).join('')}
+    </div>
+
+    <button class="fab" onclick="openAddRoomModal()">+</button>
+  `;
+}
+
+function renderRoomCard(r) {
+  const status = r.students.length === 0 ? 'empty' : (free(r) === 0 ? 'occupied' : 'partial');
+  const beds = Array(r.capacity).fill(0).map((_, i) => `<div class="bed ${i < r.students.length ? 'taken' : 'free'}">${i < r.students.length ? '🛏️' : '⬜'}</div>`).join('');
+  return `
+    <div class="room-card ${status}" onclick="openRoomModal(${r.id})">
+      <div class="room-num">غرفة ${r.id}</div>
+      <div style="font-size:12px; color: var(--text-muted); margin-top: 4px;">الطابق ${r.floor}</div>
+      <div class="room-beds">${beds}</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+        <span style="color: var(--text-muted);">${r.students.length}/${r.capacity}</span>
+        <span class="badge ${status === 'empty' ? 'badge-info' : status === 'occupied' ? 'badge-success' : 'badge-warning'}">${status === 'empty' ? 'فارغة' : status === 'occupied' ? 'مكتملة' : 'جزئية'}</span>
+      </div>
+    </div>
+  `;
+}
+
+function filterRooms(filter, el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = filter === 'all' ? data.rooms :
+    filter === 'empty' ? data.rooms.filter(r => r.students.length === 0) :
+    filter === 'partial' ? data.rooms.filter(r => r.students.length > 0 && free(r) > 0) :
+    data.rooms.filter(r => free(r) === 0);
+  document.getElementById('roomsGrid').innerHTML = filtered.map(r => renderRoomCard(r)).join('');
+}
+
+function openRoomModal(id) {
+  const r = data.rooms.find(r => r.id === id);
+  const students = data.students.filter(s => r.students.includes(s.name));
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-title">🚪 غرفة ${r.id} - الطابق ${r.floor}</div>
+    <div class="stats-grid" style="grid-template-columns:1fr 1fr 1fr; margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-num">${r.capacity}</div><div class="stat-label">السعة</div></div>
+      <div class="stat-card"><div class="stat-num">${r.students.length}</div><div class="stat-label">مسكونة</div></div>
+      <div class="stat-card"><div class="stat-num">${free(r)}</div><div class="stat-label">فارغة</div></div>
+    </div>
+    <div class="card-title" style="margin-bottom:12px;">الطالبات في الغرفة</div>
+    ${students.length > 0 ? students.map(s => `
+      <div class="list-item">
+        <div class="list-avatar">${s.name[0]}</div>
+        <div class="list-info">
+          <div class="list-name">${s.name}</div>
+          <div class="list-sub">${s.major} • ${s.university.replace('جامعة ', '')}</div>
+        </div>
+        <div class="list-end">
+          <span class="badge ${s.paid ? 'badge-success' : 'badge-danger'}">${s.paid ? 'مسدد' : 'متأخر'}</span>
+        </div>
+      </div>
+    `).join('') : '<div class="empty-state"><div class="icon">🛏️</div><p>الغرفة فارغة</p></div>'}
+    ${free(r) > 0 ? `<button class="btn btn-primary" style="margin-top:16px; width:100%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color:white; border:none; padding:14px; font-size:15px; border-radius:12px; font-family:Tajawal,sans-serif; font-weight:700; cursor:pointer;">إضافة طالبة</button>` : ''}
+  `;
+  openModal();
+}
+
+function openAddRoomModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-title">➕ إضافة غرفة جديدة</div>
+    <div class="form-group"><label>رقم الغرفة</label><input type="number" placeholder="مثال: 205"></div>
+    <div class="form-row">
+      <div class="form-group"><label>الطابق</label><input type="number" placeholder="1"></div>
+      <div class="form-group"><label>السعة</label><select><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <button class="btn-primary" onclick="closeModal()">حفظ الغرفة</button>
+  `;
+  openModal();
+}
+
+// ===== STUDENTS PAGE =====
+function renderStudents() {
+  return `
+    <div class="section-title">👩‍🎓 الطالبات</div>
+    <div class="search-bar">
+      🔍 <input type="text" placeholder="ابحثي عن طالبة..." oninput="searchStudents(this.value)">
+    </div>
+    <div class="card" id="studentsList">
+      ${data.students.map(s => `
+        <div class="list-item" onclick="openStudentModal(${s.id})">
+          <div class="list-avatar">${s.name[0]}</div>
+          <div class="list-info">
+            <div class="list-name">${s.name}</div>
+            <div class="list-sub">غرفة ${s.room} • ${s.major}</div>
+          </div>
+          <div class="list-end" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="badge ${s.paid ? 'badge-success' : 'badge-danger'}">${s.paid ? 'مسدد' : 'متأخر'}</span>
+            <span style="font-size:12px;color:var(--text-muted)">${s.rent} ر.س</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <button class="fab" onclick="openAddStudentModal()">+</button>
+  `;
+}
+
+function searchStudents(q) {
+  const filtered = data.students.filter(s => s.name.includes(q) || String(s.room).includes(q) || s.major.includes(q));
+  document.getElementById('studentsList').innerHTML = filtered.map(s => `
+    <div class="list-item" onclick="openStudentModal(${s.id})">
+      <div class="list-avatar">${s.name[0]}</div>
+      <div class="list-info">
+        <div class="list-name">${s.name}</div>
+        <div class="list-sub">غرفة ${s.room} • ${s.major}</div>
+      </div>
+      <div class="list-end">
+        <span class="badge ${s.paid ? 'badge-success' : 'badge-danger'}">${s.paid ? 'مسدد' : 'متأخر'}</span>
+      </div>
+    </div>
+  `).join('') || '<div class="empty-state"><div class="icon">🔍</div><p>لا توجد نتائج</p></div>';
+}
+
+function openStudentModal(id) {
+  const s = data.students.find(s => s.id === id);
+  document.getElementById('modalBody').innerHTML = `
+    <div style="text-align:center; margin-bottom:20px;">
+      <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--primary-light),var(--primary-dark));display:flex;align-items:center;justify-content:center;color:white;font-size:28px;font-weight:800;margin:0 auto 12px;">${s.name[0]}</div>
+      <div class="modal-title" style="margin-bottom:4px;">${s.name}</div>
+      <span class="badge ${s.paid ? 'badge-success' : 'badge-danger'}" style="font-size:14px;">${s.paid ? '✅ مسدد الإيجار' : '⚠️ إيجار متأخر'}</span>
+    </div>
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><div style="font-size:12px;color:var(--text-muted)">الغرفة</div><div style="font-weight:700">غرفة ${s.room}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">الإيجار</div><div style="font-weight:700">${s.rent} ر.س</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">التخصص</div><div style="font-weight:700">${s.major}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">الجامعة</div><div style="font-weight:700;font-size:13px;">${s.university}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">الهاتف</div><div style="font-weight:700">${s.phone}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">تاريخ الانضمام</div><div style="font-weight:700">${s.joinDate}</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      ${!s.paid ? `<button class="btn btn-success" style="flex:1;" onclick="markPaid(${s.id})">✅ تسجيل الدفع</button>` : ''}
+      <button class="btn btn-outline" style="flex:1;" onclick="closeModal()">📞 تواصل</button>
+      <button class="btn btn-danger btn-sm" onclick="closeModal()">🗑</button>
+    </div>
+  `;
+  openModal();
+}
+
+function openAddStudentModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-title">➕ إضافة طالبة جديدة</div>
+    <div class="form-group"><label>الاسم الكامل</label><input type="text" placeholder="اسم الطالبة"></div>
+    <div class="form-row">
+      <div class="form-group"><label>رقم الغرفة</label><select>${data.rooms.filter(r => free(r) > 0).map(r => `<option value="${r.id}">غرفة ${r.id}</option>`).join('')}</select></div>
+      <div class="form-group"><label>الإيجار الشهري</label><input type="number" placeholder="1500"></div>
+    </div>
+    <div class="form-group"><label>رقم الجوال</label><input type="tel" placeholder="05xxxxxxxx"></div>
+    <div class="form-group"><label>الجامعة</label><input type="text" placeholder="اسم الجامعة"></div>
+    <div class="form-group"><label>التخصص</label><input type="text" placeholder="التخصص الدراسي"></div>
+    <button class="btn-primary" onclick="closeModal()">💾 حفظ</button>
+  `;
+  openModal();
+}
+
+function markPaid(id) {
+  data.students.find(s => s.id === id).paid = true;
+  closeModal();
+  navigate('students');
+}
+
+// ===== PAYMENTS PAGE =====
+function renderPayments() {
+  const unpaid = data.students.filter(s => !s.paid);
+  const paid = data.students.filter(s => s.paid);
+  return `
+    <div class="section-title">💰 تحصيل الإيجارات</div>
+
+    <div class="card" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-light)); color:white; margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;">
+        <div><div style="font-size:13px;opacity:.8">المحصّل</div><div style="font-size:24px;font-weight:800">${totalRevenue().toLocaleString()} ر.س</div></div>
+        <div style="text-align:left"><div style="font-size:13px;opacity:.8">المتبقي</div><div style="font-size:24px;font-weight:800">${unpaid.reduce((a,s)=>a+s.rent,0).toLocaleString()} ر.س</div></div>
+      </div>
+      <div style="margin-top:12px; background:rgba(255,255,255,.2); border-radius:20px; height:8px;">
+        <div style="background:white; border-radius:20px; height:100%; width:${Math.round(totalPaid()/totalStudents()*100)}%"></div>
+      </div>
+      <div style="font-size:12px;opacity:.8;margin-top:6px;">${totalPaid()} من ${totalStudents()} طالبة سددن</div>
+    </div>
+
+    ${unpaid.length > 0 ? `
+      <div class="card-title" style="margin-bottom:12px; color: var(--danger);">⚠️ إيجارات متأخرة (${unpaid.length})</div>
+      <div class="card">
+        ${unpaid.map(s => `
+          <div class="payment-item">
+            <div>
+              <div style="font-weight:700">${s.name}</div>
+              <div style="font-size:13px;color:var(--text-muted)">غرفة ${s.room}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="payment-amount unpaid">${s.rent} ر.س</span>
+              <button class="btn btn-success btn-sm" onclick="markPaidFromPayments(${s.id})">تسجيل</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '<div class="alert alert-success">✅ جميع الطالبات سددن الإيجار!</div>'}
+
+    <div class="card-title" style="margin-bottom:12px; color: var(--success);">✅ مسددات (${paid.length})</div>
+    <div class="card">
+      ${paid.map(s => `
+        <div class="payment-item">
+          <div>
+            <div style="font-weight:700">${s.name}</div>
+            <div style="font-size:13px;color:var(--text-muted)">غرفة ${s.room}</div>
+          </div>
+          <span class="payment-amount paid">${s.rent} ر.س</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function markPaidFromPayments(id) {
+  data.students.find(s => s.id === id).paid = true;
+  navigate('payments');
+}
+
+// ===== MAINTENANCE PAGE =====
+function renderMaintenance() {
+  return `
+    <div class="section-title">🔧 الصيانة</div>
+
+    <div class="filter-chips">
+      <div class="chip active" onclick="filterMaint('all', this)">الكل (${data.maintenance.length})</div>
+      <div class="chip" onclick="filterMaint('pending', this)">معلقة (${data.maintenance.filter(m=>m.status==='pending').length})</div>
+      <div class="chip" onclick="filterMaint('inprogress', this)">جارية (${data.maintenance.filter(m=>m.status==='inprogress').length})</div>
+      <div class="chip" onclick="filterMaint('done', this)">منتهية (${data.maintenance.filter(m=>m.status==='done').length})</div>
+    </div>
+
+    <div class="card" id="maintList">
+      ${data.maintenance.map(m => renderMaintItem(m)).join('')}
+    </div>
+
+    <button class="fab" onclick="openAddMaintModal()">+</button>
+  `;
+}
+
+function renderMaintItem(m) {
+  return `
+    <div class="maint-item" onclick="openMaintModal(${m.id})">
+      <div class="maint-header">
+        <span class="maint-title">${m.title}</span>
+        ${getStatusBadge(m.status)}
+      </div>
+      <div class="maint-desc">${m.desc}</div>
+      <div class="maint-footer">
+        <span>🚪 غرفة ${m.room} • ${m.reporter}</span>
+        <span>${getPriorityLabel(m.priority)} • ${m.date}</span>
+      </div>
+    </div>
+  `;
+}
+
+function filterMaint(filter, el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = filter === 'all' ? data.maintenance : data.maintenance.filter(m => m.status === filter);
+  document.getElementById('maintList').innerHTML = filtered.map(m => renderMaintItem(m)).join('') || '<div class="empty-state"><div class="icon">✅</div><p>لا توجد طلبات</p></div>';
+}
+
+function openMaintModal(id) {
+  const m = data.maintenance.find(m => m.id === id);
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-title">🔧 ${m.title}</div>
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div><div style="font-size:12px;color:var(--text-muted)">الغرفة</div><div style="font-weight:700">غرفة ${m.room}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">الأولوية</div><div style="font-weight:700">${getPriorityLabel(m.priority)}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">الحالة</div><div>${getStatusBadge(m.status)}</div></div>
+        <div><div style="font-size:12px;color:var(--text-muted)">التاريخ</div><div style="font-weight:700">${m.date}</div></div>
+        <div style="grid-column:span 2"><div style="font-size:12px;color:var(--text-muted)">المُبلِّغة</div><div style="font-weight:700">${m.reporter}</div></div>
+      </div>
+    </div>
+    <div class="form-group"><label>الوصف</label><div style="background:var(--bg);padding:12px;border-radius:12px;font-size:14px;">${m.desc}</div></div>
+    <div style="display:flex;gap:10px;">
+      ${m.status === 'pending' ? `<button class="btn btn-success" style="flex:1" onclick="updateMaintStatus(${m.id},'inprogress')">▶️ بدء العمل</button>` : ''}
+      ${m.status === 'inprogress' ? `<button class="btn btn-success" style="flex:1" onclick="updateMaintStatus(${m.id},'done')">✅ إنهاء</button>` : ''}
+      <button class="btn btn-danger btn-sm" onclick="closeModal()">🗑</button>
+    </div>
+  `;
+  openModal();
+}
+
+function updateMaintStatus(id, status) {
+  data.maintenance.find(m => m.id === id).status = status;
+  closeModal();
+  navigate('maintenance');
+}
+
+function openAddMaintModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-title">➕ إضافة طلب صيانة</div>
+    <div class="form-group"><label>عنوان المشكلة</label><input type="text" placeholder="وصف مختصر للمشكلة"></div>
+    <div class="form-row">
+      <div class="form-group"><label>الغرفة</label><select>${data.rooms.map(r=>`<option>غرفة ${r.id}</option>`).join('')}</select></div>
+      <div class="form-group"><label>الأولوية</label><select><option value="high">🔴 عالي</option><option value="medium">🟡 متوسط</option><option value="low">🟢 منخفض</option></select></div>
+    </div>
+    <div class="form-group"><label>التفاصيل</label><textarea placeholder="وصف تفصيلي للمشكلة..."></textarea></div>
+    <button class="btn-primary" onclick="closeModal()">💾 إرسال الطلب</button>
+  `;
+  openModal();
+}
+
+// ===== STUDENT VIEW =====
+const myStudent = data.students[0]; // Sara as logged-in student
+
+function renderStudentNav() {
+  const nav = [
+    { id: 'myroom', icon: '🛏️', label: 'غرفتي' },
+    { id: 'mypayments', icon: '💰', label: 'الإيجار' },
+    { id: 'mymaint', icon: '🔧', label: 'الصيانة' },
+    { id: 'notices', icon: '📢', label: 'الإشعارات' },
+  ];
+
+  document.getElementById('bottomNav').innerHTML = nav.map(n => `
+    <button class="nav-item ${currentPage === n.id ? 'active' : ''}" onclick="navigateStudent('${n.id}')">
+      <span class="nav-icon">${n.icon}</span>
+      <span class="nav-label">${n.label}</span>
+    </button>
+  `).join('');
+}
+
+function navigateStudent(page) {
+  currentPage = page;
+  renderStudentNav();
+  const c = document.getElementById('mainContent');
+  const pages = { myroom: renderMyRoom, mypayments: renderMyPayments, mymaint: renderMyMaint, notices: renderNotices };
+  if (pages[page]) c.innerHTML = pages[page]();
+}
+
+function renderMyRoom() {
+  const room = data.rooms.find(r => r.id === myStudent.room);
+  const roommates = room.students.filter(n => n !== myStudent.name);
+  return `
+    <div class="welcome-banner">
+      <h3>مرحبا، ${myStudent.name.split(' ')[0]} 👋</h3>
+      <p>${myStudent.university} • ${myStudent.major}</p>
+    </div>
+
+    <div class="my-room-card" style="position:relative;overflow:hidden;">
+      <div style="font-size:13px;opacity:.8;margin-bottom:4px;">غرفتك</div>
+      <div style="font-size:52px;font-weight:900;opacity:.15;position:absolute;left:16px;top:10px;">${myStudent.room}</div>
+      <div style="font-size:36px;font-weight:900;">غرفة ${myStudent.room}</div>
+      <div style="font-size:14px;opacity:.8;margin-top:4px;">الطابق ${room.floor} • سعة ${room.capacity} أسرّة</div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        ${Array(room.capacity).fill(0).map((_, i) => `<div class="bed ${i < room.students.length ? 'taken' : 'free'}">${i < room.students.length ? '🛏️' : '⬜'}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">👩‍🎓 زميلاتك في الغرفة</div>
+      ${roommates.map(name => {
+        const s = data.students.find(st => st.name === name);
+        return `<div class="list-item">
+          <div class="list-avatar">${name[0]}</div>
+          <div class="list-info">
+            <div class="list-name">${name}</div>
+            <div class="list-sub">${s ? s.major + ' • ' + s.phone : ''}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderMyPayments() {
+  return `
+    <div class="section-title">💰 الإيجار</div>
+
+    <div class="payment-card">
+      <div style="font-size:13px;opacity:.85">إيجار فبراير 2026</div>
+      <div style="font-size:36px;font-weight:900;margin:8px 0">${myStudent.rent} ر.س</div>
+      <span class="badge" style="background:rgba(255,255,255,.25);color:white;font-size:13px;">${myStudent.paid ? '✅ مسدد' : '⚠️ غير مسدد'}</span>
+    </div>
+
+    ${!myStudent.paid ? `<div class="alert alert-warning">⚠️ لم يتم تسديد إيجار هذا الشهر. يرجى التواصل مع المسؤولة.</div>` : `<div class="alert alert-success">✅ تم تسديد إيجار هذا الشهر. شكراً!</div>`}
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">📊 سجل الإيجارات</div>
+      ${['يناير 2026', 'ديسمبر 2025', 'نوفمبر 2025', 'أكتوبر 2025'].map((month, i) => `
+        <div class="payment-item">
+          <div>
+            <div style="font-weight:700">${month}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="payment-amount paid">${myStudent.rent} ر.س</span>
+            <span class="badge badge-success">مسدد</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+let studentMaint = [
+  { title: 'تسريب مياه', desc: 'الحنفية تسرب', status: 'inprogress', date: '2026-02-25', priority: 'high' }
+];
+
+function renderMyMaint() {
+  return `
+    <div class="section-title">🔧 طلبات الصيانة</div>
+    <div class="card" id="myMaintList">
+      ${studentMaint.length > 0 ? studentMaint.map((m, i) => `
+        <div class="maint-item">
+          <div class="maint-header">
+            <span class="maint-title">${m.title}</span>
+            ${getStatusBadge(m.status)}
+          </div>
+          <div class="maint-desc">${m.desc}</div>
+          <div class="maint-footer">
+            <span>${getPriorityLabel(m.priority)}</span>
+            <span>${m.date}</span>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state"><div class="icon">✅</div><p>لا توجد طلبات صيانة</p></div>'}
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="openNewMaintModal()">➕ طلب صيانة جديد</button>
+  `;
+}
+
+function openNewMaintModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-title">🔧 طلب صيانة جديد</div>
+    <div class="form-group"><label>عنوان المشكلة</label><input type="text" id="maintTitle" placeholder="مثال: تسريب مياه"></div>
+    <div class="form-group"><label>الأولوية</label>
+      <select id="maintPriority"><option value="high">🔴 عالي</option><option value="medium" selected>🟡 متوسط</option><option value="low">🟢 منخفض</option></select>
+    </div>
+    <div class="form-group"><label>وصف المشكلة</label><textarea id="maintDesc" placeholder="اكتبي تفاصيل المشكلة..."></textarea></div>
+    <button class="btn-primary" onclick="submitMaint()">📤 إرسال الطلب</button>
+  `;
+  openModal();
+}
+
+function submitMaint() {
+  const title = document.getElementById('maintTitle').value || 'طلب صيانة';
+  const desc = document.getElementById('maintDesc').value || '';
+  const priority = document.getElementById('maintPriority').value;
+  studentMaint.push({ title, desc, status: 'pending', date: new Date().toISOString().slice(0,10), priority });
+  closeModal();
+  navigateStudent('mymaint');
+}
+
+function renderNotices() {
+  return `
+    <div class="section-title">📢 الإشعارات</div>
+    <div class="card">
+      ${data.notifications.map(n => `
+        <div class="notif-item">
+          <div class="notif-icon" style="background:${n.color}">${n.icon}</div>
+          <div class="notif-content">
+            <div class="notif-title">${n.title}</div>
+            <div class="notif-sub">${n.desc}</div>
+            <div class="notif-time">${n.time}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ===== MODAL =====
+function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+</script>
+</body>
+</html>
